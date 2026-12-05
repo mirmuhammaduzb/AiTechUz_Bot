@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14213d">
+<title>Ustoz Jurnali</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#17233b;--muted:#718096;--line:#e5eaf2;--blue:#315efb;--nav:#14213d;--green:#15966b;--red:#d94b58;--shadow:0 8px 28px #1c31500d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:650;background:var(--blue);color:#fff}button.secondary{background:#edf1ff;color:#315efb}button.ghost{background:#f2f4f8;color:#40506b}button.danger{background:#fff0f1;color:var(--red)}button.small{padding:7px 10px;font-size:12px}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:var(--nav);color:#fff;padding:25px 16px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#6388ff,#315efb);display:grid;place-items:center;font-size:22px}.brand strong{display:block;font-size:17px}.brand span{font-size:11px;color:#aebbd4}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#bdc8dd;text-align:left;padding:13px 14px;font-weight:600}.nav button.active,.nav button:hover{background:#263858;color:#fff}.side-note{margin-top:auto;color:#91a0bc;font-size:12px;line-height:1.6;padding:10px}
+main{min-width:0;padding:28px 32px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.top h1{font-size:25px;margin:0}.top p{margin:5px 0 0;color:var(--muted);font-size:13px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:19px}.stat .k{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:7px}.panel{padding:20px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.field{display:grid;gap:6px;min-width:0}.field label{font-size:12px;font-weight:650;color:#59677f}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #dfe5ef;border-radius:10px;background:#fff;padding:11px 12px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#7792ff;box-shadow:0 0 0 3px #315efb18}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.form-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:620px;background:#fff}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#77849a;background:#f8faff}tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--muted);padding:28px}.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#edf2ff;color:#315efb;font-size:11px;font-weight:700}.grade{font-weight:800;color:#315efb}.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}.class-card{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fff}.class-card h3{margin:0 0 6px}.class-card p{margin:0 0 14px;color:var(--muted);font-size:12px}.class-card .toolbar{justify-content:space-between}.notice{padding:12px 14px;border-radius:11px;background:#eef4ff;color:#415a92;font-size:12px;line-height:1.5;margin-bottom:15px}.journal-entry{padding:14px 0;border-bottom:1px solid var(--line)}.journal-entry:last-child{border-bottom:0}.journal-entry h3{font-size:14px;margin:0 0 5px}.journal-entry p{font-size:13px;white-space:pre-wrap;margin:7px 0;color:#526079}.journal-entry small{color:var(--muted)}.modal-back{position:fixed;inset:0;background:#101a2c88;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-back.show{display:flex}.modal{background:#fff;border-radius:18px;padding:22px;width:min(540px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 17px;font-size:19px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.mobile-nav{display:none}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px}.brand{padding:0}.brand span,.side-note{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:10px 12px;font-size:12px}.nav button.active{border-radius:9px}main{padding:20px 14px 35px}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:22px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.stat .k{font-size:10px}.form-grid{grid-template-columns:1fr 1fr}.panel{padding:15px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr 1fr}.form-grid,.form-grid.two{grid-template-columns:1fr}.top-actions{width:100%}.top-actions button{flex:1}.panel-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">📘</div><div><strong>Ustoz Jurnali</strong><span>Shaxsiy elektron jurnal</span></div></div>
+ <nav class="nav">
+  <button class="active" data-page="home">⌂ &nbsp; Bosh sahifa</button>
+  <button data-page="classes">▦ &nbsp; Sinflar</button>
+  <button data-page="grades">✎ &nbsp; Baholar jurnali</button>
+  <button data-page="virtual">▤ &nbsp; Virtual jurnal</button>
+  <button data-page="backup">⇩ &nbsp; Excel / Zaxira</button>
+ </nav>
+ <div class="side-note">Ma’lumotlar ushbu brauzerda saqlanadi. Boshqa qurilmaga avtomatik ko‘chmaydi.</div>
+</aside>
+<main>
+ <header class="top"><div><h1 id="pageTitle">Bosh sahifa</h1><p id="todayLine"></p></div><div class="top-actions"><button class="secondary" onclick="exportExcel()">⬇ Excel yuklab olish</button><button onclick="openClassModal()">＋ Sinf qo‘shish</button></div></header>
+
+ <section class="page active" id="home">
+  <div class="cards">
+   <div class="stat"><div class="k">Jami sinflar</div><strong id="statClasses">0</strong></div>
+   <div class="stat"><div class="k">Jami o‘quvchilar</div><strong id="statStudents">0</strong></div>
+   <div class="stat"><div class="k">Qo‘yilgan baholar</div><strong id="statGrades">0</strong></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h2>Oxirgi qo‘yilgan baholar</h2><button class="secondary small" onclick="showPage('grades')">Barchasini ko‘rish</button></div><div id="recentGrades"></div></div>
+  <div class="notice">🔒 Bu shaxsiy jurnal: ma’lumotlar faqat shu brauzerda saqlanadi. Saytni boshqa qurilmada ochsangiz, Excel zaxira faylini import qiling.</div>
+ </section>
+
+ <section class="page" id="classes">
+  <div class="panel"><div class="panel-head"><h2>Mening sinflarim</h2><button onclick="openClassModal()">＋ Sinf qo‘shish</button></div><div id="classList" class="class-grid"></div></div>
+ </section>
+
+ <section class="page" id="grades">
+  <div class="panel">
+   <div class="panel-head"><h2>Baho qo‘yish</h2></div>
+   <div class="form-grid">
+    <div class="field"><label>Sinf</label><select id="gradeClass" onchange="fillStudents('gradeClass','gradeStudent')"></select></div>
+    <div class="field"><label>O‘quvchi</label><select id="gradeStudent"></select></div>
+    <div class="field"><label>Fan</label><input id="gradeSubject" placeholder="Masalan: Matematika"></div>
+    <div class="field"><label>Baho</label><select id="gradeValue"><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="0">Sababli / bahosiz</option></select></div>
+    <div class="field"><label>Sana</label><input id="gradeDate" type="date"></div>
+    <div class="field"><label>Mavzu</label><input id="gradeTopic" placeholder="Dars mavzusi"></div>
+   </div>
+   <div class="toolbar" style="margin-top:14px"><button onclick="addGrade()">Bahoni saqlash</button></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h2>Baholar tarixi</h2><div class="toolbar"><select id="filterClass" onchange="renderGrades()"><option value="">Barcha sinflar</option></select><input class="search" id="gradeSearch" placeholder="O‘quvchi yoki fan..." oninput="renderGrades()" style="width:190px"></div></div><div id="gradeTable"></div></div>
+ </section>
+
+ <section class="page" id="virtual">
+  <div class="panel"><div class="panel-head"><h2>Virtual jurnal</h2></div>
+   <div class="notice">Bu bo‘limda dars rejalari, kundalik qaydlar, uy vazifalari va eslatmalarni yozib saqlashingiz mumkin.</div>
+   <div class="form-grid two">
+    <div class="field"><label>Sarlavha</label><input id="noteTitle" placeholder="Masalan: 7-A sinf uchun uy vazifasi"></div>
+    <div class="field"><label>Sana</label><input id="noteDate" type="date"></div>
+   </div>
+   <div class="field" style="margin-top:12px"><label>Qayd / dars mavzusi / uy vazifasi</label><textarea id="noteText" rows="4" placeholder="Matnni kiriting..."></textarea></div>
+   <div class="toolbar" style="margin-top:12px"><button onclick="addNote()">Qaydni saqlash</button></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h2>Saqlangan qaydlar</h2><span class="muted" id="noteCount"></span></div><div id="noteList"></div></div>
+ </section>
+
+ <section class="page" id="backup">
+  <div class="panel"><h2>Excel fayl bilan ishlash</h2><p class="muted" style="font-size:13px;line-height:1.6">Sinflar, o‘quvchilar, baholar va virtual jurnal qaydlarini Excel fayliga yuklab oling. Keyin shu faylni import qilib, boshqa qurilmadagi jurnalga tiklashingiz mumkin.</p>
+   <div class="toolbar"><button onclick="exportExcel()">⬇ XLSX faylni yuklab olish</button><label class="secondary" style="padding:11px 15px;border-radius:11px;font-weight:650;cursor:pointer">⬆ Excel faylni yuklash <input type="file" id="importFile" accept=".xlsx,.xls" hidden onchange="importExcel(event)"></label></div>
+  </div>
+  <div class="panel"><h2>Ma’lumotlarni saqlash</h2><p class="muted" style="font-size:13px;line-height:1.6">Jurnal ma’lumotlari brauzeringiz xotirasida avtomatik saqlanadi. Brauzer ma’lumotlarini tozalasangiz, ular o‘chishi mumkin. Shuning uchun vaqti-vaqti bilan Excel zaxira nusxasini yuklab oling.</p><button class="danger" onclick="clearAll()">Barcha ma’lumotlarni o‘chirish</button></div>
+ </section>
+</main>
+</div>
+
+<div class="modal-back" id="classModal"><div class="modal"><h2 id="classModalTitle">Yangi sinf qo‘shish</h2><div class="field"><label>Sinf nomi</label><input id="className" placeholder="Masalan: 7-A"></div><div class="field" style="margin-top:12px"><label>O‘quvchilar (har birini yangi qatordan yozing)</label><textarea id="classStudents" rows="7" placeholder="Ali Valiyev&#10;Malika Karimova&#10;..."></textarea></div><div class="modal-actions"><button class="ghost" onclick="closeClassModal()">Bekor qilish</button><button onclick="saveClass()">Saqlash</button></div></div></div>
+<div class="modal-back" id="studentModal"><div class="modal"><h2 id="studentModalTitle">O‘quvchi qo‘shish</h2><div class="field"><label>O‘quvchi F.I.Sh.</label><input id="studentName" placeholder="Ism familiya"></div><div class="modal-actions"><button class="ghost" onclick="closeStudentModal()">Bekor qilish</button><button onclick="saveStudent()">Saqlash</button></div></div></div>
+<script>
+const KEY='ustoz_jurnali_v1';
+let db=loadDB(), editingClass=null, studentClass=null;
+function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{classes:[],grades:[],notes:[]}}catch(e){return{classes:[],grades:[],notes:[]}}}
+function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
+document.getElementById('todayLine').textContent=new Date().toLocaleDateString('uz-UZ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+document.getElementById('gradeDate').value=today();document.getElementById('noteDate').value=today();
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const titles={home:'Bosh sahifa',classes:'Sinflar',grades:'Baholar jurnali',virtual:'Virtual jurnal',backup:'Excel / Zaxira'};document.getElementById('pageTitle').textContent=titles[id]||'Jurnal'}
+function openClassModal(id=null){editingClass=id;const c=db.classes.find(x=>x.id===id);document.getElementById('classModalTitle').textContent=c?'Sinfni tahrirlash':'Yangi sinf qo‘shish';document.getElementById('className').value=c?.name||'';document.getElementById('classStudents').value=c?.students.map(s=>s.name).join('\n')||'';document.getElementById('classModal').classList.add('show')}
+function closeClassModal(){document.getElementById('classModal').classList.remove('show')}
+function saveClass(){const name=document.getElementById('className').value.trim();if(!name)return alert('Sinf nomini kiriting');const names=[...new Set(document.getElementById('classStudents').value.split('\n').map(x=>x.trim()).filter(Boolean))];if(editingClass){const c=db.classes.find(x=>x.id===editingClass);c.name=name;const old=c.students;c.students=names.map(n=>old.find(s=>s.name===n)||{id:uid(),name:n})}else db.classes.push({id:uid(),name,students:names.map(n=>({id:uid(),name:n}))});closeClassModal();saveDB()}
+function deleteClass(id){if(!confirm('Sinf va unga tegishli barcha baholar o‘chirilsinmi?'))return;db.classes=db.classes.filter(c=>c.id!==id);db.grades=db.grades.filter(g=>g.classId!==id);saveDB()}
+function openStudentModal(cid){studentClass=cid;document.getElementById('studentName').value='';document.getElementById('studentModal').classList.add('show')}
+function closeStudentModal(){document.getElementById('studentModal').classList.remove('show')}
+function saveStudent(){const name=document.getElementById('studentName').value.trim();if(!name)return alert('O‘quvchi ismini kiriting');const c=db.classes.find(x=>x.id===studentClass);if(c.students.some(s=>s.name.toLowerCase()===name.toLowerCase()))return alert('Bu o‘quvchi sinfda bor');c.students.push({id:uid(),name});closeStudentModal();saveDB()}
+function deleteStudent(cid,sid){if(!confirm('O‘quvchi va uning baholari o‘chirilsinmi?'))return;const c=db.classes.find(x=>x.id===cid);c.students=c.students.filter(s=>s.id!==sid);db.grades=db.grades.filter(g=>g.studentId!==sid);saveDB()}
+function fillStudents(classSelect,studentSelect){const cid=document.getElementById(classSelect).value,c=db.classes.find(x=>x.id===cid),el=document.getElementById(studentSelect);el.innerHTML=c?.students.length?c.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join(''):'<option value="">Avval sinf va o‘quvchi qo‘shing</option>'}
+function addGrade(){const cid=document.getElementById('gradeClass').value,sid=document.getElementById('gradeStudent').value,subject=document.getElementById('gradeSubject').value.trim(),topic=document.getElementById('gradeTopic').value.trim(),date=document.getElementById('gradeDate').value;if(!cid||!sid)return alert('Sinf va o‘quvchini tanlang');if(!subject||!topic||!date)return alert('Fan, sana va mavzuni to‘ldiring');const c=db.classes.find(x=>x.id===cid),s=c.students.find(x=>x.id===sid);db.grades.unshift({id:uid(),classId:cid,className:c.name,studentId:sid,studentName:s.name,subject,grade:Number(document.getElementById('gradeValue').value),date,topic});document.getElementById('gradeTopic').value='';saveDB();alert('Baho saqlandi')}
+function deleteGrade(id){if(confirm('Ushbu baho o‘chirilsinmi?')){db.grades=db.grades.filter(g=>g.id!==id);saveDB()}}
+function addNote(){const title=document.getElementById('noteTitle').value.trim(),date=document.getElementById('noteDate').value,text=document.getElementById('noteText').value.trim();if(!title||!date||!text)return alert('Sarlavha, sana va matnni kiriting');db.notes.unshift({id:uid(),title,date,text});document.getElementById('noteTitle').value='';document.getElementById('noteText').value='';saveDB()}
+function deleteNote(id){if(confirm('Qayd o‘chirilsinmi?')){db.notes=db.notes.filter(n=>n.id!==id);saveDB()}}
+function renderClasses(){const el=document.getElementById('classList');el.innerHTML=db.classes.length?db.classes.map(c=>`<div class="class-card"><h3>${esc(c.name)}</h3><p>${c.students.length} nafar o‘quvchi</p><div class="toolbar"><button class="secondary small" onclick="showStudents('${c.id}')">O‘quvchilar</button><button class="ghost small" onclick="openClassModal('${c.id}')">Tahrirlash</button><button class="danger small" onclick="deleteClass('${c.id}')">✕</button></div><div id="students-${c.id}" style="display:none;margin-top:13px;border-top:1px solid var(--line);padding-top:10px"><div class="toolbar" style="justify-content:space-between"><b style="font-size:12px">O‘quvchilar</b><button class="small" onclick="openStudentModal('${c.id}')">＋</button></div>${c.students.map(s=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;font-size:12px;border-bottom:1px solid #f0f2f6">${esc(s.name)} <button class="danger small" onclick="deleteStudent('${c.id}','${s.id}')">✕</button></div>`).join('')||'<p class="muted">O‘quvchi hali yo‘q</p>'}</div></div>`).join(''):'<div class="empty">Hali sinf qo‘shilmagan. “Sinf qo‘shish” tugmasini bosing.</div>'}
+function showStudents(id){const el=document.getElementById('students-'+id);el.style.display=el.style.display==='none'?'block':'none'}
+function renderSelects(){const opts=db.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');const g=document.getElementById('gradeClass'),f=document.getElementById('filterClass'),oldg=g.value,oldf=f.value;g.innerHTML=opts||'<option value="">Sinf yo‘q</option>';f.innerHTML='<option value="">Barcha sinflar</option>'+opts;if(db.classes.some(c=>c.id===oldg))g.value=oldg;if(db.classes.some(c=>c.id===oldf))f.value=oldf;fillStudents('gradeClass','gradeStudent')}
+function renderGrades(){const cid=document.getElementById('filterClass').value,q=document.getElementById('gradeSearch').value.toLowerCase();const arr=db.grades.filter(g=>(!cid||g.classId===cid)&&(!q||(g.studentName+' '+g.subject+' '+g.topic+' '+g.className).toLowerCase().includes(q)));document.getElementById('gradeTable').innerHTML=arr.length?`<div class="table-wrap"><table><thead><tr><th>Sana</th><th>Sinf / o‘quvchi</th><th>Fan</th><th>Mavzu</th><th>Baho</th><th></th></tr></thead><tbody>${arr.map(g=>`<tr><td>${esc(g.date)}</td><td><b>${esc(g.className)}</b><br>${esc(g.studentName)}</td><td>${esc(g.subject)}</td><td>${esc(g.topic)}</td><td><span class="grade">${g.grade===0?'—':g.grade}</span></td><td><button class="danger small" onclick="deleteGrade('${g.id}')">O‘chirish</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Hozircha baholar yo‘q.</div>'}
+function renderNotes(){document.getElementById('noteCount').textContent=db.notes.length+' ta qayd';document.getElementById('noteList').innerHTML=db.notes.length?db.notes.map(n=>`<div class="journal-entry"><div style="display:flex;justify-content:space-between;gap:10px"><div><h3>${esc(n.title)}</h3><small>${esc(n.date)}</small></div><button class="danger small" onclick="deleteNote('${n.id}')">O‘chirish</button></div><p>${esc(n.text)}</p></div>`).join(''):'<div class="empty">Hali qayd yozilmagan.</div>'}
+function renderHome(){document.getElementById('statClasses').textContent=db.classes.length;document.getElementById('statStudents').textContent=db.classes.reduce((a,c)=>a+c.students.length,0);document.getElementById('statGrades').textContent=db.grades.length;const a=db.grades.slice(0,6);document.getElementById('recentGrades').innerHTML=a.length?`<div class="table-wrap"><table><thead><tr><th>Sana</th><th>O‘quvchi</th><th>Fan</th><th>Baho</th></tr></thead><tbody>${a.map(g=>`<tr><td>${esc(g.date)}</td><td>${esc(g.studentName)} <span class="muted">(${esc(g.className)})</span></td><td>${esc(g.subject)}</td><td class="grade">${g.grade||'—'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Birinchi bahoni qo‘yganingizdan so‘ng shu yerda ko‘rinadi.</div>'}
+function renderAll(){renderClasses();renderSelects();renderGrades();renderNotes();renderHome()}
+function exportExcel(){if(!window.XLSX)return alert('Excel kutubxonasi yuklanmadi. Internetni tekshirib qayta urinib ko‘ring.');const wb=XLSX.utils.book_new();const classes=db.classes.flatMap(c=>c.students.map(s=>({'Sinf':c.name,'O‘quvchi':s.name})));const grades=db.grades.map(g=>({'Sana':g.date,'Sinf':g.className,'O‘quvchi':g.studentName,'Fan':g.subject,'Baho':g.grade===0?'':g.grade,'Mavzu':g.topic}));const notes=db.notes.map(n=>({'Sana':n.date,'Sarlavha':n.title,'Qayd':n.text}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(classes), 'Sinflar');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(grades), 'Baholar');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(notes), 'Virtual jurnal');XLSX.writeFile(wb,'Ustoz_Jurnali_'+today()+'.xlsx')}
+function importExcel(e){const file=e.target.files[0];if(!file)return;if(!window.XLSX)return alert('Excel kutubxonasi yuklanmadi.');const reader=new FileReader();reader.onload=ev=>{try{const wb=XLSX.read(ev.target.result,{type:'array'});const rows=name=>wb.Sheets[name]?XLSX.utils.sheet_to_json(wb.Sheets[name],{defval:''}):[];const cr=rows('Sinflar'),gr=rows('Baholar'),nr=rows('Virtual jurnal');if(!cr.length&&!gr.length&&!nr.length)throw new Error('Kerakli varaqlar topilmadi');if(!confirm('Import mavjud ma’lumotlaringizni fayldagi ma’lumotlar bilan almashtiradi. Davom etasizmi?'))return;const map=new Map();db={classes:[],grades:[],notes:[]};cr.forEach(r=>{const n=String(r['Sinf']||'').trim(),s=String(r['O‘quvchi']||'').trim();if(!n)return;let c=map.get(n);if(!c){c={id:uid(),name:n,students:[]};map.set(n,c);db.classes.push(c)}if(s)c.students.push({id:uid(),name:s})});gr.forEach(r=>{const cn=String(r['Sinf']||'').trim(),sn=String(r['O‘quvchi']||'').trim();let c=map.get(cn);if(!c){c={id:uid(),name:cn,students:[]};map.set(cn,c);db.classes.push(c)}let s=c.students.find(x=>x.name===sn);if(!s){s={id:uid(),name:sn};c.students.push(s)}db.grades.push({id:uid(),classId:c.id,className:cn,studentId:s.id,studentName:sn,subject:String(r['Fan']||''),grade:Number(r['Baho'])||0,date:String(r['Sana']||today()).slice(0,10),topic:String(r['Mavzu']||'')})});nr.forEach(r=>db.notes.push({id:uid(),date:String(r['Sana']||today()).slice(0,10),title:String(r['Sarlavha']||''),text:String(r['Qayd']||'')}));saveDB();alert('Excel ma’lumotlari yuklandi!')}catch(err){alert('Faylni o‘qishda xato: '+err.message)}finally{e.target.value=''}};reader.readAsArrayBuffer(file)}
+function clearAll(){if(confirm('Hamma sinflar, baholar va qaydlar butunlay o‘chirilsinmi?')){db={classes:[],grades:[],notes:[]};saveDB()}}
+renderAll();
+</script>
+</body>
+</html>
